@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Full synthetic dataset (only sample CSV goes to Git)
+data/mobile_wallet_transactions.csv
+
+# OS generated files
+.DS_Store
