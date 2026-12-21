@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DS-505 Mobile Wallet Fraud Detection EDA Summary Report">
+  <title>DS-505 | EDA Summary Report</title>
+  <style>
+    :root {
+      --bg: #121417;
+      --surface: #1B1F24;
+      --teal: #0E7C7B;
+      --coral: #FF5A5F;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #2A3038;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem 1.25rem;
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      border-left: 5px solid var(--coral);
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 1.15rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi:hover { transform: translateY(-3px); border-top-color: var(--coral); }
+    .kpi.alert { border-top-color: var(--coral); }
+    .kpi .label { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; }
+    .kpi .value { font-size: 1.6rem; font-weight: 700; margin-top: 0.35rem; }
+    .plots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .card img { width: 100%; border-radius: 8px; display: block; }
+    .card figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.6rem; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--teal); font-size: 0.85rem; text-transform: uppercase; }
+    @media (max-width: 600px) {
+      .plots-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mobile Wallet Fraud Detection — EDA Summary</h1>
+      <p>DS-505 Data Mining | MNS University of Agriculture, Multan | Theme: Obsidian + Teal + Coral</p>
+    </header>
+    <section class="kpi-grid">
+      <div class="kpi"><div class="label">Total Transactions</div><div class="value">25,000</div></div>
+      <div class="kpi"><div class="label">Unique Customers</div><div class="value">300</div></div>
+      <div class="kpi alert"><div class="label">Fraud Cases</div><div class="value">575 (2.30%)</div></div>
+      <div class="kpi"><div class="label">Missing Values</div><div class="value">0</div></div>
+    </section>
+    <section class="plots-grid">
+      <figure class="card">
+        <img src="figures/01_class_distribution.png" alt="Class distribution bar chart comparing legitimate and fraud transactions">
+        <figcaption>Class balance confirming fraud rate strictly between 1% and 3%.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="figures/02_amount_boxplot.png" alt="Transaction amount boxplot on log scale by fraud status">
+        <figcaption>Fraudulent transfers exhibit higher median amounts and extreme outliers.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="figures/03_fraud_by_hour.png" alt="Line chart of fraud rate percentage by hour of day">
+        <figcaption>Night-time hours (00:00–04:59) show an elevated fraud spike.</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="figures/04_fraud_by_channel_device.png" alt="Fraud rate breakdown by channel and new device flag">
+        <figcaption>New-device logins carry a significantly higher fraud risk.</figcaption>
+      </figure>
+    </section>
+    <section class="card">
+      <h2 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Fraud Pattern Breakdown</h2>
+      <table>
+        <thead><tr><th>Pattern</th><th>Count</th><th>Share</th></tr></thead>
+        <tbody><tr><td>none</td><td>24,425</td><td>97.70%</td></tr><tr><td>velocity_burst</td><td>201</td><td>0.80%</td></tr><tr><td>large_night_transfer</td><td>143</td><td>0.57%</td></tr><tr><td>new_device_login</td><td>143</td><td>0.57%</td></tr><tr><td>stealthy_fraud</td><td>88</td><td>0.35%</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
