@@ -1,0 +1,6 @@
+model,precision,recall,f1_fraud,pr_auc,tp,fp,fn,tn
+Random Forest (Balanced),0.9099,0.8783,0.8938,0.9246,101,10,14,4875
+LogReg (Default),0.9394,0.8087,0.8692,0.8945,93,6,22,4879
+LogReg (Balanced),0.3233,0.9304,0.4798,0.8312,107,224,8,4661
+Isolation Forest,0.6349,0.6957,0.6639,0.7047,80,46,35,4839
+Baseline (Dummy),0.0,0.0,0.0,0.023,0,0,115,4885
