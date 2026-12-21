@@ -1,17 +1,26 @@
 # Virtual environment
 .venv/
 venv/
+env/
 
-# Python cache files
+# Python cache & bytecode
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
 
-# Jupyter Notebook checkpoints
+# Jupyter checkpoints
 .ipynb_checkpoints/
 
-# Full synthetic dataset (only sample CSV goes to Git)
+# Large generated raw dataset (keep only small sample_transactions.csv)
 data/mobile_wallet_transactions.csv
 
-# OS generated files
+# OS / Editor files
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary archives & Word/PDF drafts if kept outside repo
+*.zip
+~$*.docx
